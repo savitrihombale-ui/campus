@@ -1,0 +1,51 @@
+.md-layout { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+
+.md-stops { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+
+.md-stop {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: var(--radius-md);
+  background: var(--off-white); border: 1px solid #e3e8f0;
+}
+
+.md-stop__num { font-size: 1.1rem; }
+
+.md-stop__info { flex: 1; }
+.md-stop__name { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+.md-stop__floor { font-size: 0.75rem; color: #90a4ae; }
+
+.md-stop__actions { display: flex; gap: 4px; }
+.md-stop__actions button {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: white; border: 1px solid #e3e8f0;
+  color: #546e7a; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: var(--transition-fast);
+}
+.md-stop__actions button:hover { background: var(--light-cyan); border-color: var(--sky-blue); }
+.md-stop__actions button:disabled { opacity: 0.3; cursor: not-allowed; }
+.md-stop__remove:hover { background: #ffebee !important; border-color: #ef9a9a !important; color: var(--emergency-red) !important; }
+
+.md-add { display: flex; gap: 8px; margin-bottom: 10px; }
+.md-add .form-select { flex: 1; }
+
+.md-hint { font-size: 0.78rem; color: #90a4ae; margin-bottom: 12px; }
+
+.md-summary {
+  display: flex; gap: 20px; padding: 16px 20px;
+  background: linear-gradient(135deg, var(--navy), var(--medical-blue));
+  border-radius: var(--radius-lg); color: white;
+  margin-bottom: 20px; flex-wrap: wrap;
+}
+
+.md-summary__stat { display: flex; align-items: center; gap: 10px; }
+.md-summary__stat div span { display: block; font-size: 1.1rem; font-weight: 700; }
+.md-summary__stat div small { font-size: 0.72rem; opacity: 0.75; }
+.md-summary__stat > * { font-size: 1.2rem; }
+
+.md-leg-title {
+  font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700;
+  color: var(--medical-blue); padding: 8px 14px;
+  background: var(--light-cyan); border-radius: var(--radius-md); margin-bottom: 10px;
+}
+
+@media (max-width: 1024px) { .md-layout { grid-template-columns: 1fr; } }

@@ -1,0 +1,30 @@
+.appts-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+
+.appts-filter-btn {
+  padding: 6px 14px; border-radius: var(--radius-pill);
+  border: 1.5px solid #e3e8f0; background: white;
+  font-size: 0.82rem; font-weight: 600; color: #546e7a; cursor: pointer;
+  transition: var(--transition-fast); text-transform: capitalize;
+}
+.appts-filter-btn.active, .appts-filter-btn:hover { border-color: var(--medical-blue); color: var(--medical-blue); background: var(--light-cyan); }
+
+.appts-list { display: flex; flex-direction: column; gap: 14px; max-width: 720px; }
+
+.appt-card {
+  background: white; border-radius: var(--radius-lg);
+  padding: 18px 20px; box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(21,101,192,0.08);
+}
+.appt-card--cancelled { opacity: 0.6; }
+
+.appt-card__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.appt-card__header h4 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+.appt-card__header p { font-size: 0.83rem; color: #546e7a; }
+
+.appt-card__details { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+.appt-card__details > div { display: flex; align-items: center; gap: 6px; font-size: 0.83rem; color: #546e7a; }
+.appt-card__details svg { color: var(--sky-blue); }
+
+.appt-card__reason { font-size: 0.83rem; color: #78909c; margin-bottom: 12px; font-style: italic; }
+
+.appt-card__actions { display: flex; gap: 10px; flex-wrap: wrap; }

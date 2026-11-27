@@ -130,3 +130,63 @@
   .imap__layout { grid-template-columns: 1fr; }
   .imap__controls { max-width: 100%; }
 }
+
+/* QR Panel */
+.imap__qr-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--medical-blue, #1565c0);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.imap__qr-toggle:hover { background: #1976d2; }
+.imap__qr-panel {
+  margin-top: 10px;
+  padding: 12px;
+  background: #f0f4f8;
+  border-radius: 8px;
+  border: 1px solid #e3f2fd;
+}
+.imap__qr-reader--active { border: 2px solid #1565c0; border-radius: 8px; }
+
+/* Nearby Facilities Panel */
+.imap__nearby-panel h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+.imap__nearby-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.imap__nearby-btn {
+  padding: 4px 10px;
+  border: 1px solid #b0bec5;
+  border-radius: 20px;
+  background: white;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.imap__nearby-btn:hover { border-color: #1565c0; color: #1565c0; }
+.imap__nearby-btn--active { background: #1565c0; color: white; border-color: #1565c0; }
+.imap__nearby-results { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.imap__nearby-result {
+  padding: 8px 10px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #e3f2fd;
+}
+.imap__nearby-result--first { border-color: #1565c0; }

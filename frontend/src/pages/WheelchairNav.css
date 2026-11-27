@@ -1,0 +1,8 @@
+.wc-layout { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; }
+
+.wc-legend { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #f0f4f8; }
+
+.wc-legend-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: #546e7a; }
+.wc-legend-item span { display: inline-block; width: 24px; height: 6px; border-radius: 3px; }
+
+@media (max-width: 1024px) { .wc-layout { grid-template-columns: 1fr; } }

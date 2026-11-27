@@ -1,0 +1,22 @@
+.history-list { display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+
+.history-card {
+  background: white; border-radius: var(--radius-lg); padding: 16px 20px;
+  box-shadow: var(--shadow-sm); border: 1px solid rgba(21,101,192,0.08);
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.history-card__route { display: flex; align-items: center; gap: 12px; }
+
+.history-card__point { display: flex; align-items: center; gap: 8px; }
+.history-card__point small { font-size: 0.72rem; color: #90a4ae; display: block; }
+.history-card__point strong { font-size: 0.9rem; color: var(--navy); }
+
+.history-card__dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+.history-card__dot--start { background: var(--success-green); }
+.history-card__dot--end { background: var(--emergency-red); }
+
+.history-card__line { flex: 1; height: 2px; background: repeating-linear-gradient(to right, var(--sky-blue) 0, var(--sky-blue) 6px, transparent 6px, transparent 12px); }
+
+.history-card__meta { display: flex; flex-wrap: wrap; gap: 14px; }
+.history-card__meta span { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; color: #546e7a; }

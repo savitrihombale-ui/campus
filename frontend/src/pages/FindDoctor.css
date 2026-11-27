@@ -1,0 +1,71 @@
+.find-doctor__search-row {
+  display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px;
+}
+
+.find-doctor__dept-filters {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+
+.find-doctor__dept-btn {
+  padding: 6px 14px; border-radius: var(--radius-pill);
+  border: 1.5px solid #e3e8f0; background: white;
+  font-size: 0.82rem; font-weight: 600; color: #546e7a;
+  cursor: pointer; transition: var(--transition-fast);
+}
+.find-doctor__dept-btn:hover { border-color: var(--sky-blue); color: var(--medical-blue); }
+.find-doctor__dept-btn--active { border-color: var(--medical-blue); background: var(--light-cyan); color: var(--medical-blue); }
+
+.find-doctor__count { font-size: 0.85rem; color: #78909c; margin-bottom: 20px; font-weight: 500; }
+
+/* Appointments section */
+.fd-appts {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 2px solid #e3f2fd;
+}
+.fd-appts__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1565c0;
+  margin-bottom: 16px;
+}
+.fd-appts-badge {
+  display: inline-block;
+  background: #1565c0;
+  color: white;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.fd-appts__list { display: flex; flex-direction: column; gap: 10px; }
+.fd-appt-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e3f2fd;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.fd-appt-item--cancelled { opacity: 0.55; }
+.fd-appt-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.84rem;
+}
+.fd-appt-item__info strong { font-size: 0.95rem; color: #1a2a4a; }
+.fd-appt-item__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}

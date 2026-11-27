@@ -1,0 +1,24 @@
+.facility-card {
+  background: white; border-radius: var(--radius-lg);
+  padding: 18px; box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(21,101,192,0.08);
+  display: flex; flex-direction: column; gap: 12px;
+  transition: var(--transition);
+}
+.facility-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+.facility-card__header { display: flex; align-items: flex-start; gap: 12px; }
+.facility-card__icon { font-size: 2rem; line-height: 1; }
+.facility-card__name { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+
+.facility-card__details { display: flex; flex-direction: column; gap: 5px; }
+.facility-card__detail {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.82rem; color: #546e7a;
+}
+.facility-card__detail svg { color: var(--sky-blue); flex-shrink: 0; }
+
+.facility-card__desc {
+  font-size: 0.82rem; color: #90a4ae; line-height: 1.5;
+  font-style: italic;
+}

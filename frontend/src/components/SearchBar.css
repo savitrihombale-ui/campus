@@ -1,0 +1,30 @@
+.searchbar {
+  position: relative; display: flex; align-items: center;
+}
+
+.searchbar__icon {
+  position: absolute; left: 14px; color: #90a4ae; pointer-events: none;
+}
+
+.searchbar__input {
+  width: 100%;
+  padding: 12px 42px 12px 44px;
+  border: 2px solid #e3e8f0;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  color: var(--navy);
+  background: white;
+  transition: var(--transition-fast);
+}
+
+.searchbar__input:focus {
+  border-color: var(--medical-blue);
+  box-shadow: 0 0 0 4px rgba(21,101,192,0.1);
+}
+
+.searchbar__clear {
+  position: absolute; right: 14px;
+  background: transparent; color: #90a4ae;
+  transition: var(--transition-fast);
+}
+.searchbar__clear:hover { color: var(--emergency-red); }

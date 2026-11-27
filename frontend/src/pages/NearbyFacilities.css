@@ -1,0 +1,51 @@
+.nearby-from { max-width: 600px; margin-bottom: 24px; }
+
+.nearby-types {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px;
+}
+
+.nearby-type-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 16px 8px; border: 2px solid #e3e8f0; border-radius: var(--radius-lg);
+  background: white; cursor: pointer; transition: var(--transition);
+  font-size: 0.82rem; font-weight: 600; color: #546e7a;
+}
+.nearby-type-btn:hover { border-color: var(--nc, var(--medical-blue)); color: var(--nc, var(--medical-blue)); background: #f8faff; }
+.nearby-type-btn--active { border-color: var(--nc, var(--medical-blue)); background: var(--nc, var(--medical-blue)); color: white; }
+.nearby-type-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.nearby-type-icon { font-size: 1.5rem; }
+
+.nearby-results__title {
+  font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700;
+  color: var(--navy); margin-bottom: 16px;
+}
+
+.nearby-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+
+.nearby-card {
+  position: relative; background: white; border-radius: var(--radius-lg);
+  padding: 18px; box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(21,101,192,0.08); transition: var(--transition);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.nearby-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.nearby-card--nearest { border-color: var(--medical-blue); }
+
+.nearby-card__badge {
+  position: absolute; top: -10px; left: 14px;
+  background: var(--medical-blue); color: white;
+  padding: 2px 10px; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 700;
+}
+
+.nearby-card__header { display: flex; align-items: flex-start; gap: 12px; }
+.nearby-card__icon { font-size: 1.8rem; }
+.nearby-card__header h4 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+.nearby-card__header p { font-size: 0.8rem; color: #90a4ae; }
+
+.nearby-card__details { display: flex; flex-direction: column; gap: 5px; }
+.nearby-card__details div { display: flex; align-items: center; gap: 7px; font-size: 0.82rem; color: #546e7a; }
+.nearby-card__details svg { color: var(--sky-blue); flex-shrink: 0; }
+
+@media (max-width: 768px) { .nearby-types { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 480px) { .nearby-types { grid-template-columns: repeat(2, 1fr); } }

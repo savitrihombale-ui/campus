@@ -1,0 +1,47 @@
+.floor-map { display: flex; gap: 10px; flex-wrap: wrap; }
+.floor-map--vertical { flex-direction: column; flex-wrap: nowrap; }
+
+.floor-map__btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border: 2px solid #e3e8f0;
+  border-radius: var(--radius-md); background: white;
+  cursor: pointer; transition: var(--transition-fast); text-align: left;
+  flex: 1;
+}
+
+.floor-map__btn:hover { border-color: var(--sky-blue); background: #f8faff; }
+
+.floor-map__btn--active {
+  border-color: var(--fcolor, var(--medical-blue));
+  background: #f0f7ff;
+  box-shadow: 0 2px 8px rgba(21, 101, 192, 0.15);
+}
+
+.floor-map__btn-icon {
+  position: relative; width: 36px; height: 36px;
+  border-radius: 10px; background: #f0f4f8; color: var(--fcolor, var(--medical-blue));
+  display: flex; align-items: center; justify-content: center;
+}
+
+.floor-map__btn--active .floor-map__btn-icon {
+  background: var(--fcolor, var(--medical-blue)); color: white;
+}
+
+.floor-map__btn-num {
+  position: absolute; top: -6px; right: -6px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--fcolor, var(--medical-blue)); color: white;
+  font-size: 0.7rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid white;
+}
+
+.floor-map__btn-info strong {
+  display: block; font-size: 0.88rem; font-weight: 700;
+  color: var(--navy); line-height: 1.2;
+}
+.floor-map__btn--active .floor-map__btn-info strong { color: var(--fcolor, var(--medical-blue)); }
+
+.floor-map__btn-info small {
+  font-size: 0.72rem; color: #90a4ae; line-height: 1.3;
+}

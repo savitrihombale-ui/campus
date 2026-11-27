@@ -1,0 +1,131 @@
+.hmap {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  border: 1px solid rgba(21, 101, 192, 0.1);
+}
+
+.hmap__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: white;
+}
+
+.hmap__floor-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.hmap__zoom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hmap__zoom button {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.hmap__zoom button:hover { background: rgba(255,255,255,0.2); }
+
+.hmap__zoom-level {
+  font-size: 0.82rem;
+  min-width: 40px;
+  text-align: center;
+}
+
+.hmap__viewport {
+  position: relative;
+  overflow: hidden;
+  background: #f4f9ff;
+}
+
+.hmap__svg {
+  width: 100%;
+  height: auto;
+  min-height: 350px;
+  display: block;
+  transition: transform 0.3s ease;
+  transform-origin: center center;
+}
+
+.hmap__room {
+  transition: transform 0.15s ease;
+}
+.hmap__room:hover { transform-origin: center; filter: brightness(1.08); }
+
+.hmap__route-line {
+  stroke-dasharray: 12;
+  animation: pathDraw 2s ease forwards, dashFlow 0.6s linear infinite;
+}
+
+@keyframes dashFlow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -24; }
+}
+
+.hmap__marker {
+  animation: pulse-red 1.5s infinite;
+}
+.hmap__marker--start {
+  animation-name: pulseGreen;
+}
+@keyframes pulseGreen {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(46,125,50,0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(46,125,50,0); }
+}
+
+.hmap__tooltip {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: white;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  pointer-events: none;
+  animation: fadeIn 0.15s ease;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.hmap__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 16px;
+  background: white;
+  border-top: 1px solid #e3f2fd;
+  font-size: 0.8rem;
+  color: #546e7a;
+}
+
+.hmap__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hmap__legend-item i {
+  display: inline-block;
+  width: 14px; height: 6px;
+  border-radius: 3px;
+}

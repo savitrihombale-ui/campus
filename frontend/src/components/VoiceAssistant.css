@@ -1,0 +1,40 @@
+.va-widget {
+  background: white; border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow-sm); border: 1px solid rgba(21,101,192,0.08);
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.va-widget__status { text-align: center; }
+
+.va-widget__badge {
+  display: inline-block; padding: 4px 14px; border-radius: var(--radius-pill);
+  font-size: 0.82rem; font-weight: 600;
+  background: #f5f5f5; color: #546e7a;
+}
+.va-widget__badge--listening { background: #ffebee; color: var(--emergency-red); animation: pulse 1s infinite; }
+.va-widget__badge--speaking { background: var(--light-cyan); color: var(--medical-blue); animation: pulse 1.5s infinite; }
+
+.va-widget__warning { font-size: 0.8rem; color: var(--emergency-amber); background: #fff8e1; padding: 8px 12px; border-radius: var(--radius-md); }
+
+.va-widget__controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+.va-widget__mic {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--medical-blue), var(--sky-blue));
+  color: white; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-blue); transition: var(--transition);
+}
+.va-widget__mic:hover { transform: scale(1.05); }
+.va-widget__mic--active {
+  background: linear-gradient(135deg, #d32f2f, #ef5350);
+  animation: pulse-red 1.2s infinite;
+}
+.va-widget__mic:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.va-widget__transcript {
+  font-size: 0.85rem; color: var(--navy);
+  background: var(--light-cyan); padding: 10px 12px; border-radius: var(--radius-md);
+}
+
+.va-widget__hint { font-size: 0.78rem; color: #90a4ae; text-align: center; font-style: italic; }

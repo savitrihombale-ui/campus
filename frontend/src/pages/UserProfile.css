@@ -1,0 +1,19 @@
+.profile-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
+
+.profile-avatar-card {
+  padding: 32px; text-align: center; display: flex; flex-direction: column;
+  align-items: center; gap: 10px;
+}
+
+.profile-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--medical-blue), var(--sky-blue));
+  color: white; font-size: 2rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-blue);
+}
+
+.profile-avatar-card h3 { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+.profile-avatar-card p { font-size: 0.85rem; color: #546e7a; }
+
+@media (max-width: 768px) { .profile-layout { grid-template-columns: 1fr; } }

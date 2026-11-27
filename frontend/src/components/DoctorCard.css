@@ -1,0 +1,65 @@
+.doctor-card {
+  background: white; border-radius: var(--radius-lg);
+  border: 1px solid rgba(21,101,192,0.08);
+  box-shadow: var(--shadow-sm); overflow: hidden;
+  transition: var(--transition); display: flex; flex-direction: column;
+}
+
+.doctor-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+.doctor-card__header {
+  display: flex; gap: 14px; padding: 18px;
+  background: linear-gradient(135deg, var(--light-cyan), white);
+}
+
+.doctor-card__avatar { position: relative; }
+
+.doctor-card__avatar img,
+.doctor-card__avatar-fallback {
+  width: 68px; height: 68px; border-radius: 50%;
+  object-fit: cover;
+}
+
+.doctor-card__avatar-fallback {
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--medical-blue), var(--sky-blue));
+  color: white; font-size: 1.5rem; font-weight: 700;
+}
+
+.doctor-card__status {
+  position: absolute; bottom: 0; right: 0;
+  width: 14px; height: 14px; border-radius: 50%; border: 2px solid white;
+}
+.doctor-card__status--available { background: var(--success-green-light); }
+.doctor-card__status--unavailable { background: #bdbdbd; }
+
+.doctor-card__info { flex: 1; }
+.doctor-card__name { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 2px; }
+.doctor-card__spec { font-size: 0.85rem; color: var(--medical-blue); margin-bottom: 6px; }
+
+.doctor-card__stars {
+  display: flex; align-items: center; gap: 2px;
+}
+.doctor-card__stars span { font-size: 0.78rem; color: #f9a825; font-weight: 600; margin-left: 4px; }
+
+.doctor-card__details {
+  padding: 12px 18px; display: flex; flex-direction: column; gap: 6px;
+  border-top: 1px solid #f0f4f8; border-bottom: 1px solid #f0f4f8;
+}
+
+.doctor-card__detail {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.83rem; color: #546e7a;
+}
+.doctor-card__detail svg { color: var(--sky-blue); }
+
+.doctor-card__bio {
+  padding: 10px 18px;
+  font-size: 0.82rem; color: #78909c; line-height: 1.6;
+}
+
+.doctor-card__actions {
+  display: flex; gap: 10px; padding: 14px 18px; margin-top: auto;
+}
+
+.doctor-card__actions .btn { flex: 1; justify-content: center; }
