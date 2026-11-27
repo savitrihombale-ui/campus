@@ -1,0 +1,139 @@
+/* ===== SIDEBAR LAYOUT SHELL ===== */
+
+/*
+ * The Navbar is fixed at z-index:1000, height 64px.
+ * SidebarLayout fills the space below the navbar.
+ * Sidebar is fixed on the left inside that space.
+ * Main content scrolls independently.
+ */
+
+.sbl {
+  display: flex;
+  min-height: calc(100vh - 64px);
+  margin-top: 64px;           /* push below fixed navbar */
+  background: #f4f7fb;
+  position: relative;
+}
+
+/* ---- Sidebar panel ---- */
+.sbl__sidebar {
+  position: fixed;
+  left: 0;
+  top: 64px;                  /* sits right below navbar */
+  bottom: 0;
+  width: 256px;
+  z-index: 800;
+  transition: width 0.3s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
+}
+
+/* When collapsed, the sidebar inside renders at 68px wide */
+.sbl--collapsed .sbl__sidebar {
+  width: 68px;
+}
+
+/* ---- Main content ---- */
+.sbl__main {
+  flex: 1;
+  margin-left: 256px;
+  min-width: 0;
+  transition: margin-left 0.3s cubic-bezier(0.4,0,0.2,1);
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 64px);
+}
+
+.sbl--collapsed .sbl__main {
+  margin-left: 68px;
+}
+
+/* ---- Page content area ---- */
+.sbl__content {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* Strip the page-wrapper's own top padding — layout already handles it */
+.sbl__content .page-wrapper {
+  padding-top: 0 !important;
+  min-height: calc(100vh - 64px);
+}
+
+/* ---- Mobile backdrop ---- */
+.sbl__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 799;
+  backdrop-filter: blur(3px);
+}
+
+/* ---- Mobile topbar (shows hamburger) ---- */
+.sbl__topbar {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  padding: 0 16px;
+  background: white;
+  border-bottom: 1px solid rgba(21, 101, 192, 0.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.sbl__topbar-btn {
+  background: var(--light-cyan);
+  border: none;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--medical-blue);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sbl__topbar-btn:hover { background: var(--cyan-mid); }
+
+.sbl__topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ===== MOBILE (≤ 768px) ===== */
+@media (max-width: 768px) {
+  .sbl__sidebar {
+    width: 256px !important;   /* always full width on mobile */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .sbl__sidebar--open {
+    transform: translateX(0);
+  }
+
+  .sbl__main {
+    margin-left: 0 !important;
+  }
+
+  .sbl__topbar {
+    display: flex;
+  }
+}
+
+/* ===== TABLET (769–1024px) ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Auto-collapse sidebar on tablets */
+  .sbl__sidebar { width: 68px; }
+  .sbl__main    { margin-left: 68px; }
+}

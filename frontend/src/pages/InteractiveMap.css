@@ -1,0 +1,132 @@
+.imap {
+  overflow: hidden;
+}
+
+.imap__layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.imap__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.imap__section {
+  padding: 16px;
+  border-bottom: 1px solid #f0f4f8;
+}
+
+.imap__section:last-child { border-bottom: none; }
+
+.imap__section h4 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.imap__floor-tabs { display: flex; flex-direction: column; gap: 6px; }
+
+.imap__floor-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px;
+  border: 2px solid #e3e8f0;
+  border-radius: var(--radius-md);
+  background: white;
+  color: var(--navy);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.imap__floor-btn small { margin-left: auto; font-size: 0.72rem; color: #90a4ae; }
+
+.imap__floor-btn:hover { border-color: var(--sky-blue); background: var(--light-cyan); }
+
+.imap__floor-btn--active {
+  border-color: var(--medical-blue);
+  background: var(--light-cyan);
+  color: var(--medical-blue);
+}
+
+.imap__select-hint {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.imap__select-hint--from { background: #e8f5e9; color: #2e7d32; }
+.imap__select-hint--to { background: #ffebee; color: #d32f2f; }
+
+.imap__toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.imap__toggle input { display: none; }
+
+.imap__toggle-track {
+  width: 44px; height: 24px; border-radius: 12px;
+  background: #cfd8dc; position: relative; transition: var(--transition);
+  flex-shrink: 0;
+}
+.imap__toggle-track::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: white; transition: var(--transition);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.imap__toggle input:checked + .imap__toggle-track { background: var(--success-green); }
+.imap__toggle input:checked + .imap__toggle-track::after { transform: translateX(20px); }
+
+.imap__section--actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.imap__section--actions .btn { justify-content: center; }
+
+.imap__quick-dest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.imap__quick-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--sky-blue);
+  border-radius: var(--radius-pill);
+  background: var(--light-cyan);
+  color: var(--medical-blue);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.imap__quick-btn:hover { background: var(--medical-blue); color: white; }
+
+.imap__map-area { min-width: 0; }
+
+@media (max-width: 1024px) {
+  .imap__layout { grid-template-columns: 1fr; }
+  .imap__controls { max-width: 100%; }
+}
