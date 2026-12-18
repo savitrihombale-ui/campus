@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X, User, LogOut, ChevronDown, Shield } from 'lucide-react';
+import { Menu, X, User, LogOut, ChevronDown, Shield, Bell, Calendar } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { getAdminNotifications } from '../api/admin';
+import { getMyNotifications, markNotificationRead, markAllNotificationsRead } from '../api/notifications';
 import './Navbar.css';
 
 /* Pages that show full nav links in the navbar */
@@ -13,7 +15,6 @@ const NAV_LINKS = [
   { to: '/doctors',   label: 'Find Doctor' },
   { to: '/emergency', label: 'Emergency' },
   { to: '/about',     label: 'About' },
-  { to: '/contact',   label: 'Contact' },
 ];
 
 export default function Navbar() {
@@ -21,11 +22,14 @@ export default function Navbar() {
   const [scrolled, setScrolled]     = useState(false);
   const [menuOpen, setMenuOpen]     = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [notifOpen, setNotifOpen]       = useState(false);
+  const [notifications, setNotifications] = useState({ count: 0, items: [] });
   const navigate  = useNavigate();
   const location  = useLocation();
 
   /* Is this a public (non-sidebar) page? */
   const isPublic = PUBLIC_PATHS.includes(location.pathname);
+  const isAdminPage = isAdmin && location.pathname.startsWith('/admin');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -33,10 +37,68 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  /* Close user menu when navigating */
-  useEffect(() => { setUserMenuOpen(false); setMenuOpen(false); }, [location.pathname]);
+  /* Close dropdowns when navigating */
+  useEffect(() => { setUserMenuOpen(false); setMenuOpen(false); setNotifOpen(false); }, [location.pathname]);
+
+  /* Load live Admin or Staff/Security notifications */
+  useEffect(() => {
+    if (isAdminPage) {
+      getAdminNotifications()
+        .then(res => setNotifications(res.data || { count: 0, items: [] }))
+        .catch(() => {});
+    } else if (isLoggedIn && !isPublic) {
+      getMyNotifications()
+        .then(res => {
+          const d = res.data || { unreadCount: 0, items: [] };
+          setNotifications({
+            count: d.unreadCount || 0,
+            items: (d.items || []).map(n => ({
+              id: n._id,
+              notificationId: n._id,
+              unread: !n.read,
+              severity: n.read ? 'info' : 'moderate',
+              title: n.title,
+              detail: n.message,
+              link: n.link || '/crowd-reporting',
+              time: n.createdAt,
+            })),
+          });
+        })
+        .catch(() => {});
+    }
+  }, [isAdminPage, isLoggedIn, isPublic, location.pathname]);
+
+  const handleNotifClick = async (n) => {
+    setNotifOpen(false);
+    if (n.notificationId) {
+      try {
+        await markNotificationRead(n.notificationId);
+        setNotifications(prev => ({
+          ...prev,
+          count: Math.max(0, prev.count - (n.unread ? 1 : 0)),
+          items: prev.items.map(i => i.id === n.id ? { ...i, unread: false, severity: 'info' } : i),
+        }));
+      } catch {}
+    }
+  };
+
+  const handleMarkAllNotifs = async () => {
+    try {
+      await markAllNotificationsRead();
+      if (isAdminPage) {
+        const res = await getAdminNotifications();
+        setNotifications(res.data || { count: 0, items: [] });
+      } else {
+        setNotifications(prev => ({ ...prev, count: 0, items: prev.items.map(i => ({ ...i, unread: false, severity: 'info' })) }));
+      }
+    } catch {}
+  };
 
   const handleLogout = () => { logout(); navigate('/'); };
+
+  const todayShort = new Date().toLocaleDateString('en-IN', {
+    day: 'numeric', month: 'short', year: 'numeric',
+  });
 
   return (
     <nav className={`navbar${scrolled ? ' navbar--scrolled' : ''}${menuOpen ? ' navbar--open' : ''}`}>
@@ -94,14 +156,18 @@ export default function Navbar() {
                 '/wheelchair': 'Wheelchair Navigation',
                 '/voice': 'Voice Assistant',
                 '/about': 'About',
-                '/contact': 'Contact',
                 '/profile': 'My Profile',
-                '/admin': 'Admin Dashboard',
-                '/admin/locations': 'Location & Floor Management',
-                '/admin/routes': 'Route Management',
-                '/admin/doctors': 'Doctor & Department Management',
-                '/admin/facilities': 'Facilities Management',
-                '/admin/messages': 'Contact Messages',
+                '/crowd-reporting': 'Crowd & Incident Reporting',
+                '/chatbot': 'Hospital Assistant',
+                '/ward-emergency': 'Ward Emergency Assistant',
+                '/admin/ward-emergency': 'Ward Emergency Command Centre',
+                '/admin': 'Admin Control Centre',
+                '/admin/overview': '01 · Hospital Overview Dashboard',
+                '/admin/nav-monitor': '02 · Live A* Navigation & Path Monitoring',
+                '/admin/route-control': '03 · Smart Route Closure & Alternative Path',
+                '/admin/emergency': '04 · Emergency & Safe Route Centre',
+                '/admin/elevators': '05 · Elevator & Accessibility Monitoring',
+                '/admin/crowd': '06 · Crowd & Congestion Monitoring',
               })[location.pathname] || location.pathname.slice(1).replace(/-/g, ' ').replace(/^\w/, c => c.toUpperCase())}
             </span>
           </div>
@@ -109,6 +175,66 @@ export default function Navbar() {
 
         {/* ── Auth area ── */}
         <div className="navbar__actions">
+          {isAdminPage && (
+            <div className="navbar__admin-date" title="Current date">
+              <Calendar size={14} />
+              <span>{todayShort}</span>
+            </div>
+          )}
+          {(isAdminPage || (isLoggedIn && !isPublic)) && (
+            <div className="navbar__notif">
+              <button
+                type="button"
+                className="navbar__notif-btn"
+                onClick={() => setNotifOpen(o => !o)}
+                aria-label="Notifications"
+                title={isAdminPage ? 'Operational Alerts' : 'Report Notifications'}
+              >
+                <Bell size={17} />
+                {notifications.count > 0 && (
+                  <span className="navbar__notif-badge">{notifications.count}</span>
+                )}
+              </button>
+              {notifOpen && (
+                <div className="navbar__notif-dropdown">
+                  <div className="navbar__notif-head">
+                    <span>{isAdminPage ? 'Operational Alerts' : 'Report Updates'}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <span className="badge badge-blue">{notifications.count}</span>
+                      {notifications.count > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleMarkAllNotifs}
+                          style={{ background: 'none', color: '#1565c0', fontSize: '0.72rem', fontWeight: 700 }}
+                        >
+                          Mark read
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <div className="navbar__notif-list">
+                    {notifications.items.length === 0 ? (
+                      <div className="navbar__notif-empty">
+                        {isAdminPage ? 'All hospital systems normal.' : 'No notifications yet.'}
+                      </div>
+                    ) : (
+                      notifications.items.map(n => (
+                        <Link
+                          key={n.id}
+                          to={n.link}
+                          className={`navbar__notif-item navbar__notif-item--${n.severity}`}
+                          onClick={() => handleNotifClick(n)}
+                        >
+                          <div className="navbar__notif-title">{n.title}</div>
+                          <div className="navbar__notif-detail">{n.detail}</div>
+                        </Link>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
           {isLoggedIn ? (
             <div className="navbar__user">
               <button
@@ -126,12 +252,6 @@ export default function Navbar() {
                 <div className="navbar__dropdown">
                   <Link to="/profile" className="navbar__dropdown-item">
                     <User size={16} /> My Profile
-                  </Link>
-                  <Link to="/appointments" className="navbar__dropdown-item">
-                    📅 My Appointments
-                  </Link>
-                  <Link to="/history" className="navbar__dropdown-item">
-                    🗺️ Route History
                   </Link>
                   {isAdmin && (
                     <Link to="/admin" className="navbar__dropdown-item navbar__dropdown-item--admin">
@@ -186,8 +306,7 @@ export default function Navbar() {
           <div className="navbar__mobile-auth">
             {isLoggedIn ? (
               <>
-                <Link to="/profile"      className="navbar__mobile-link">👤 My Profile</Link>
-                <Link to="/appointments" className="navbar__mobile-link">📅 Appointments</Link>
+                <Link to="/profile" className="navbar__mobile-link">👤 My Profile</Link>
                 {isAdmin && (
                   <Link to="/admin" className="navbar__mobile-link">🛡️ Admin Panel</Link>
                 )}

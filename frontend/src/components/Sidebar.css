@@ -26,11 +26,49 @@
   flex-shrink: 0;
 }
 
+.sidebar--admin {
+  background: linear-gradient(180deg, #071224 0%, #0b1e3b 55%, #0f2b52 100%);
+}
+
 .sidebar__brand {
   display: flex;
   align-items: center;
   gap: 10px;
   overflow: hidden;
+  text-decoration: none;
+}
+
+.sidebar__item-num {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(66, 165, 245, 0.14);
+  color: #64b5f6;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.sidebar__item--active .sidebar__item-num {
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  color: white;
+  box-shadow: 0 2px 8px rgba(66, 165, 245, 0.4);
+}
+
+.sidebar--collapsed .sidebar__item-num {
+  display: none;
+}
+
+.sidebar__item--hub {
+  color: #90caf9 !important;
+  font-size: 0.8rem;
+}
+
+.sidebar__item--hub:hover {
+  background: rgba(66, 165, 245, 0.12) !important;
+  color: white !important;
 }
 
 .sidebar__brand-title {

@@ -283,14 +283,52 @@ async function seed() {
   console.log('Facilities seeded');
 
   // ---- USERS ---- (use create() so pre-save password hashing fires)
-  await User.create({ name: 'Admin User',  email: 'admin@hospital.com', password: 'Admin@123',   role: 'admin', phone: '9876543210' });
-  await User.create({ name: 'John Patient', email: 'john@example.com',   password: 'Patient@123', role: 'user',  phone: '9876543211' });
-  await User.create({ name: 'Priya Visitor',email: 'priya@example.com',  password: 'Visitor@123', role: 'user',  phone: '9876543212' });
+  await User.create({ name: 'Admin User',      email: 'admin@hospital.com',    password: 'Admin@123',    role: 'admin',    staffId: 'ADM-001',  phone: '9876543210' });
+  await User.create({ name: 'Dr. Meera Staff', email: 'staff@hospital.com',    password: 'Staff@123',    role: 'staff',    staffId: 'STF-1001', phone: '9876543213' });
+  await User.create({ name: 'Vikram Security', email: 'security@hospital.com', password: 'Security@123', role: 'security', staffId: 'SEC-2001', phone: '9876543214' });
+  await User.create({ name: 'John Patient',    email: 'john@example.com',      password: 'Patient@123',  role: 'user',     phone: '9876543211' });
+  await User.create({ name: 'Priya Visitor',   email: 'priya@example.com',     password: 'Visitor@123',  role: 'user',     phone: '9876543212' });
   console.log('Users seeded');
 
   console.log('\n=== SEED COMPLETE ===');
-  console.log('Admin login: admin@hospital.com / Admin@123');
-  console.log('User login:  john@example.com / Patient@123');
+  console.log('Admin login:    admin@hospital.com / Admin@123');
+  console.log('Staff login:    staff@hospital.com / Staff@123');
+  console.log('Security login: security@hospital.com / Security@123');
+  console.log('User login:     john@example.com / Patient@123');
+
+  // ── Demo data for 5 advanced admin features ──
+  const ElevatorDevice = require('../models/ElevatorDevice');
+  const RiskReport = require('../models/RiskReport');
+  const CrowdReport = require('../models/CrowdReport');
+
+  await ElevatorDevice.deleteMany({});
+  await ElevatorDevice.insertMany([
+    { name: 'Elevator A', locationCode: 'F1-ELEVATOR-A', floors: [1,2,3], status: 'working',          lastSensorUpdate: new Date(), isDemo: true, notes: 'Main elevator — connects all 3 floors' },
+    { name: 'Elevator B', locationCode: 'F1-ELEVATOR-B', floors: [1,2,3], status: 'working',          lastSensorUpdate: new Date(), isDemo: true, notes: 'Side elevator — east wing' },
+  ]);
+  console.log('Demo elevator devices seeded');
+
+  await RiskReport.deleteMany({});
+  await RiskReport.insertMany([
+    { locationCode: 'F1-CORRIDOR-3', floor: 1, riskLevel: 'moderate', category: 'crowd',      description: 'High visitor traffic near emergency wing during morning hours (8–10 AM).', recommendation: 'Consider staff-guided queuing and crowd signage during peak hours.', status: 'active' },
+    { locationCode: 'F3-STAIRS-A',   floor: 3, riskLevel: 'high',     category: 'hazard',     description: 'Wet floor reported near staircase. Slip and fall hazard identified.', recommendation: 'Place hazard signs, deploy anti-slip mats, schedule maintenance immediately.', status: 'active' },
+    { locationCode: 'F2-CORRIDOR-1', floor: 2, riskLevel: 'low',      category: 'crowd',      description: 'Minor congestion near cardiology ward during visiting hours.', recommendation: 'Monitor during 4–6 PM window.', status: 'active' },
+    { locationCode: 'F1-EMERGENCY',  floor: 1, riskLevel: 'moderate', category: 'emergency_history', description: 'Three emergency escalations recorded in this corridor this month.', recommendation: 'Ensure clear emergency exit signage and unobstructed pathway.', status: 'active' },
+  ]);
+  console.log('Demo risk reports seeded');
+
+  await CrowdReport.deleteMany({});
+  await CrowdReport.insertMany([
+    { location: 'F1-CORRIDOR-3', floor: 1, crowdLevel: 'high',     personCount: 24, source: 'demo', reportedAt: new Date(Date.now() - 2*60*60*1000) },
+    { location: 'F1-CORRIDOR-3', floor: 1, crowdLevel: 'moderate', personCount: 15, source: 'demo', reportedAt: new Date(Date.now() - 4*60*60*1000) },
+    { location: 'F1-CORRIDOR-3', floor: 1, crowdLevel: 'high',     personCount: 22, source: 'demo', reportedAt: new Date(Date.now() - 6*60*60*1000) },
+    { location: 'F2-CORRIDOR-1', floor: 2, crowdLevel: 'low',      personCount:  5, source: 'demo', reportedAt: new Date(Date.now() - 1*60*60*1000) },
+    { location: 'F2-CORRIDOR-1', floor: 2, crowdLevel: 'moderate', personCount: 11, source: 'demo', reportedAt: new Date(Date.now() - 3*60*60*1000) },
+    { location: 'F1-WAITING',    floor: 1, crowdLevel: 'moderate', personCount: 18, source: 'demo', reportedAt: new Date(Date.now() - 30*60*1000) },
+    { location: 'F3-CORRIDOR-1', floor: 3, crowdLevel: 'low',      personCount:  3, source: 'demo', reportedAt: new Date(Date.now() - 90*60*1000) },
+  ]);
+  console.log('Demo crowd reports seeded');
+
   await mongoose.disconnect();
 }
 

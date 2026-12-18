@@ -7,6 +7,8 @@ const pathwaySchema = new mongoose.Schema(
     distance: { type: Number, required: true }, // meters
     accessible: { type: Boolean, default: true }, // wheelchair accessible
     blocked: { type: Boolean, default: false },
+    blockedReason: { type: String, default: '' },
+    blockedAt: { type: Date, default: null },
     type: {
       type: String,
       enum: ['corridor', 'elevator', 'stairs', 'ramp', 'outdoor'],

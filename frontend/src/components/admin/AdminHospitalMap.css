@@ -1,0 +1,203 @@
+.ahmap {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid rgba(21, 101, 192, 0.12);
+  box-shadow: 0 6px 24px rgba(10, 22, 40, 0.08);
+  overflow: hidden;
+}
+
+.ahmap__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #0a1628 0%, #102a52 100%);
+  color: white;
+}
+
+.ahmap__title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ahmap__title-icon {
+  color: #42a5f5;
+  flex-shrink: 0;
+}
+
+.ahmap__title {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.ahmap__floor-pill {
+  background: rgba(66, 165, 245, 0.2);
+  border: 1px solid rgba(66, 165, 245, 0.35);
+  color: #90caf9;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ahmap__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ahmap__floors {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.ahmap__floor-btn {
+  position: relative;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ahmap__floor-btn:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ahmap__floor-btn--active {
+  background: #1976d2;
+  color: white;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.45);
+}
+
+.ahmap__floor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4caf50;
+  display: inline-block;
+}
+
+.ahmap__zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 3px 6px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ahmap__zoom button {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  width: 26px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.ahmap__zoom button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: white;
+}
+
+.ahmap__zoom span {
+  min-width: 38px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ahmap__viewport {
+  position: relative;
+  overflow: auto;
+  background: #f5f9ff;
+}
+
+.ahmap__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.ahmap__route-anim {
+  stroke-dasharray: 14 8;
+  animation: ahmapDash 22s linear infinite;
+}
+
+@keyframes ahmapDash {
+  from { stroke-dashoffset: 440; }
+  to { stroke-dashoffset: 0; }
+}
+
+.ahmap__pulse {
+  animation: ahmapPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ahmapPulse {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.3; }
+}
+
+.ahmap__node:hover rect {
+  filter: brightness(0.97);
+}
+
+.ahmap__tooltip {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: rgba(10, 22, 40, 0.92);
+  color: white;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  max-width: calc(100% - 28px);
+}
+
+.ahmap__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 18px;
+  background: #f8fbff;
+  border-top: 1px solid #e3eefc;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #455a64;
+}
+
+.ahmap__leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ahmap__leg-item i {
+  width: 12px;
+  height: 4px;
+  border-radius: 3px;
+  display: inline-block;
+}

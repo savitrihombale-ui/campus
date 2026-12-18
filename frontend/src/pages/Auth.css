@@ -61,3 +61,34 @@
   .auth-visual { display: none; }
   .auth-form-panel { padding: 32px 24px; }
 }
+
+/* Demo mode section */
+.auth-demo {
+  margin-top: 14px;
+  padding: 14px;
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: var(--radius-md);
+}
+.auth-demo__title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e65100;
+  margin-bottom: 4px;
+}
+.auth-demo__desc {
+  font-size: 0.78rem;
+  color: #546e7a;
+  margin-bottom: 10px;
+}
+.auth-demo__btns {
+  display: flex;
+  gap: 8px;
+}
+
+/* Demo buttons row (clean, no box) */
+.auth-demo-btns-only {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}

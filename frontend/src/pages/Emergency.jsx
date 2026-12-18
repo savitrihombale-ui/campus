@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { findAstarPath } from '../api/navigation';
 import { getLocations } from '../api/locations';
+import { submitPosition } from '../api/positions';
+import { useAuth } from '../context/AuthContext';
+import { getVisitorSessionId } from '../utils/helpers';
 import RouteDisplay from '../components/RouteDisplay';
 import AStarMap from '../components/AStarMap';
 import './Emergency.css';
@@ -20,6 +23,7 @@ export default function Emergency() {
   const [route, setRoute] = useState(null);
   const [loading, setLoading] = useState(false);
   const [mapFloor, setMapFloor] = useState(1);
+  const { user } = useAuth();
 
   useEffect(() => {
     fetch('/api/locations').then(r => r.json()).then(setLocations).catch(() => {});
@@ -47,6 +51,17 @@ export default function Emergency() {
       // Set map floor to destination floor
       const destLoc = locations.find(l => l.code === to);
       if (destLoc) setMapFloor(destLoc.floor);
+      if (res.data?.found) {
+        submitPosition({
+          visitorId: getVisitorSessionId(user),
+          locationCode: from,
+          fromCode: from,
+          toCode: to,
+          wheelchair: false,
+          progress: 20,
+          method: 'qr',
+        }).catch(() => {});
+      }
     } catch { } finally { setLoading(false); }
   };
 

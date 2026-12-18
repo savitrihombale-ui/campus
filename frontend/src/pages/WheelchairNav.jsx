@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Accessibility, Navigation2, AlertTriangle } from 'lucide-react';
 import { findAstarPath } from '../api/navigation';
+import { submitPosition } from '../api/positions';
+import { useAuth } from '../context/AuthContext';
+import { getVisitorSessionId } from '../utils/helpers';
 import RouteDisplay from '../components/RouteDisplay';
 import HospitalMap from '../components/HospitalMap';
 import './WheelchairNav.css';
@@ -13,6 +16,7 @@ export default function WheelchairNav() {
   const [route, setRoute] = useState(null);
   const [loading, setLoading] = useState(false);
   const [currentFloor, setCurrentFloor] = useState(1);
+  const { user } = useAuth();
 
   useEffect(() => {
     Promise.all([
@@ -32,6 +36,17 @@ export default function WheelchairNav() {
       setRoute(res.data);
       const toLoc = locations.find(l => l.code === toCode);
       if (toLoc) setCurrentFloor(toLoc.floor);
+      if (res.data?.found) {
+        submitPosition({
+          visitorId: getVisitorSessionId(user),
+          locationCode: fromCode,
+          fromCode,
+          toCode,
+          wheelchair: true,
+          progress: 20,
+          method: 'qr',
+        }).catch(() => {});
+      }
     } catch { } finally { setLoading(false); }
   };
 

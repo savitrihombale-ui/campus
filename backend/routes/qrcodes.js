@@ -1,19 +1,37 @@
 const express = require('express');
-const router = express.Router();
+const router  = express.Router();
 const QRCodeModel = require('../models/QRCode');
-const Location = require('../models/Location');
-const auth = require('../middleware/auth');
-const adminOnly = require('../middleware/adminOnly');
-const QRCode = require('qrcode');
+const Location    = require('../models/Location');
+const auth        = require('../middleware/auth');
+const adminOnly   = require('../middleware/adminOnly');
+const QRCode      = require('qrcode');
 
-// GET /api/qrcodes
+/* ------------------------------------------------------------------ */
+/* Helper: build the scan deep-link URL that is encoded into the QR   */
+/* Use BASE_URL env var for production deployment, fallback localhost  */
+/* ------------------------------------------------------------------ */
+function buildScanUrl(locationCode, role) {
+  const base = (process.env.BASE_URL || 'http://localhost:5173').replace(/\/$/, '');
+  // role = 'from' | 'to' | 'auto'  (auto = first scan → from, second → to)
+  return `${base}/scan?loc=${encodeURIComponent(locationCode)}&role=${role || 'auto'}`;
+}
+
+/* ------------------------------------------------------------------ */
+/* QR image options — large, high-contrast, scannable by phone camera */
+/* ------------------------------------------------------------------ */
+const QR_OPTS = {
+  width:          400,
+  margin:         2,
+  errorCorrectionLevel: 'H',
+  color: { dark: '#0a1628', light: '#ffffff' },
+};
+
+// GET /api/qrcodes — list all (admin or public read)
 router.get('/', async (req, res) => {
   try {
-    const codes = await QRCodeModel.find().populate('location', 'name code floor');
+    const codes = await QRCodeModel.find().populate('location', 'name code floor type');
     res.json(codes);
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
+  } catch (err) { res.status(500).json({ message: err.message }); }
 });
 
 // GET /api/qrcodes/location/:locationCode
@@ -23,57 +41,98 @@ router.get('/location/:locationCode', async (req, res) => {
     if (!loc) return res.status(404).json({ message: 'Location not found' });
     const qr = await QRCodeModel.findOne({ location: loc._id });
     res.json(qr || null);
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
+  } catch (err) { res.status(500).json({ message: err.message }); }
 });
 
-// POST /api/qrcodes/generate/:locationId (admin)
+// GET /api/qrcodes/resolve/:locationCode — public: validate a location code
+router.get('/resolve/:locationCode', async (req, res) => {
+  try {
+    const loc = await Location.findOne({ code: req.params.locationCode });
+    if (!loc) return res.status(404).json({ message: 'Location not found' });
+    res.json({ code: loc.code, name: loc.name, floor: loc.floor, type: loc.type, accessible: loc.accessible });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+});
+
+// POST /api/qrcodes/generate/:locationId — admin: generate URL-based QR
 router.post('/generate/:locationId', auth, adminOnly, async (req, res) => {
   try {
     const loc = await Location.findById(req.params.locationId);
     if (!loc) return res.status(404).json({ message: 'Location not found' });
 
-    const code = `HCN-${loc.code}-${Date.now()}`;
-    const qrData = JSON.stringify({ code, locationCode: loc.code, locationName: loc.name, floor: loc.floor });
-    const imageUrl = await QRCode.toDataURL(qrData);
+    // Build the deep-link URL (phone camera scans this → opens website)
+    const role = req.body.role || 'auto'; // 'from' | 'to' | 'auto'
+    const scanUrl = buildScanUrl(loc.code, role);
 
+    // Generate QR image from the URL
+    const imageUrl = await QRCode.toDataURL(scanUrl, QR_OPTS);
+
+    // Upsert
     let qr = await QRCodeModel.findOne({ location: loc._id });
     if (qr) {
-      qr.code = code;
-      qr.imageUrl = imageUrl;
+      qr.code        = scanUrl;
+      qr.imageUrl    = imageUrl;
       qr.generatedAt = Date.now();
       await qr.save();
     } else {
-      qr = await QRCodeModel.create({ location: loc._id, code, imageUrl });
+      qr = await QRCodeModel.create({ location: loc._id, code: scanUrl, imageUrl });
     }
 
-    // Update location's qrCode field
-    loc.qrCode = code;
+    loc.qrCode = scanUrl;
     await loc.save();
 
-    res.json(qr);
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
+    res.json({ ...qr.toObject(), scanUrl, locationCode: loc.code, locationName: loc.name });
+  } catch (err) { res.status(500).json({ message: err.message }); }
 });
 
-// POST /api/qrcodes/scan - decode QR data and return location
+// POST /api/qrcodes/generate-all — admin: generate URL QRs for all non-corridor locations
+router.post('/generate-all', auth, adminOnly, async (req, res) => {
+  try {
+    const locations = await Location.find({ type: { $ne: 'corridor' } });
+    const results = [];
+
+    for (const loc of locations) {
+      const scanUrl  = buildScanUrl(loc.code, 'auto');
+      const imageUrl = await QRCode.toDataURL(scanUrl, QR_OPTS);
+
+      let qr = await QRCodeModel.findOne({ location: loc._id });
+      if (qr) {
+        qr.code = scanUrl; qr.imageUrl = imageUrl; qr.generatedAt = Date.now();
+        await qr.save();
+      } else {
+        qr = await QRCodeModel.create({ location: loc._id, code: scanUrl, imageUrl });
+      }
+      loc.qrCode = scanUrl;
+      await loc.save();
+      results.push({ locationCode: loc.code, locationName: loc.name, scanUrl });
+    }
+
+    res.json({ generated: results.length, locations: results });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+});
+
+// POST /api/qrcodes/scan — legacy internal decode (kept for backward compat)
 router.post('/scan', async (req, res) => {
   try {
     const { qrData } = req.body;
-    let parsed;
+    // Support both old JSON format and new URL format
+    let locationCode;
     try {
-      parsed = JSON.parse(qrData);
+      const parsed = JSON.parse(qrData);
+      locationCode = parsed.locationCode;
     } catch {
-      return res.status(400).json({ message: 'Invalid QR data format' });
+      // May be a URL — extract loc param
+      try {
+        const url = new URL(qrData);
+        locationCode = url.searchParams.get('loc');
+      } catch {
+        locationCode = qrData; // bare code
+      }
     }
-    const loc = await Location.findOne({ code: parsed.locationCode });
+    if (!locationCode) return res.status(400).json({ message: 'Cannot determine location code from QR data' });
+    const loc = await Location.findOne({ code: locationCode });
     if (!loc) return res.status(404).json({ message: 'Location not found in database' });
     res.json({ location: loc });
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
+  } catch (err) { res.status(500).json({ message: err.message }); }
 });
 
 module.exports = router;

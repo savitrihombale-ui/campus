@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  Navigation2, AlertTriangle, QrCode, Accessibility, Mic,
+  Navigation2, AlertTriangle, Accessibility, Mic,
   Layers, Route, MapPin, Stethoscope, Activity, Users,
   Clock, TrendingUp, Search, ChevronRight
 } from 'lucide-react';
@@ -13,7 +13,6 @@ import './NavigationDashboard.css';
 const QUICK_ACTIONS = [
   { icon: <Navigation2 size={22} />, label: 'Navigation Map',         link: '/map',         color: '#1565c0', bg: '#e3f2fd' },
   { icon: <AlertTriangle size={22}/>, label: 'Emergency Routes',      link: '/emergency',   color: '#d32f2f', bg: '#ffebee' },
-  { icon: <QrCode size={22} />,       label: 'QR Position Scan',      link: '/qr-scanner',  color: '#00695c', bg: '#e0f2f1' },
   { icon: <Stethoscope size={22} />,  label: 'Find a Doctor',         link: '/doctors',     color: '#6a1b9a', bg: '#f3e5f5' },
   { icon: <Accessibility size={22}/>, label: 'Wheelchair Routes',     link: '/wheelchair',  color: '#2e7d32', bg: '#e8f5e9' },
   { icon: <Layers size={22} />,       label: 'Multi-Floor Nav',       link: '/multi-floor', color: '#0288d1', bg: '#e1f5fe' },

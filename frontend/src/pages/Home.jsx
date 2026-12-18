@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Navigation2 } from 'lucide-react';
+import { Navigation2, Stethoscope, AlertTriangle, Accessibility, ChevronRight } from 'lucide-react';
 import './Home.css';
 
 export default function Home() {
@@ -110,6 +110,40 @@ export default function Home() {
           <div className="hero__scroll-dot" />
         </div>
       </section>
+
+      {/* ===== THREE KEY FEATURES ===== */}
+      <section className="home-features">
+        <div className="container">
+          <div className="home-features__grid">
+
+            {/* Feature 1 — Smart Doctor Finder */}
+            <Link to="/doctors" className="home-feat-card home-feat-card--blue">
+              <div className="home-feat-card__icon"><Stethoscope size={28} /></div>
+              <h3>Smart Doctor Finder</h3>
+              <p>Search doctors by name, department or specialisation. Book an appointment and navigate directly to the consultation room using A*.</p>
+              <span className="home-feat-card__cta">Find a Doctor <ChevronRight size={15} /></span>
+            </Link>
+
+            {/* Feature 2 — Emergency Route Finder */}
+            <Link to="/emergency" className="home-feat-card home-feat-card--red">
+              <div className="home-feat-card__icon"><AlertTriangle size={28} /></div>
+              <h3>Emergency Route Finder</h3>
+              <p>Instantly locate Emergency Room, ICU, Blood Bank and First Aid. The shortest available route is calculated using A* and highlighted on the map.</p>
+              <span className="home-feat-card__cta">Emergency Routes <ChevronRight size={15} /></span>
+            </Link>
+
+            {/* Feature 3 — Wheelchair Navigation */}
+            <Link to="/wheelchair" className="home-feat-card home-feat-card--green">
+              <div className="home-feat-card__icon"><Accessibility size={28} /></div>
+              <h3>Wheelchair-Friendly Navigation</h3>
+              <p>Navigate using only accessible pathways — ramps and elevators. Stairs are automatically excluded and the accessible route is shown in green.</p>
+              <span className="home-feat-card__cta">Accessible Routes <ChevronRight size={15} /></span>
+            </Link>
+
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }

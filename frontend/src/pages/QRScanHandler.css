@@ -1,0 +1,136 @@
+/* ===== QR DEEP-LINK HANDLER PAGE ===== */
+.qrsh {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a1628 0%, #1565c0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.qrsh__card {
+  background: white;
+  border-radius: 24px;
+  padding: 36px 32px 28px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.qrsh__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.qrsh__brand {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-align: left;
+}
+
+.qrsh__sub {
+  font-size: 0.72rem;
+  color: #90a4ae;
+  text-align: left;
+  letter-spacing: 0.5px;
+}
+
+/* States */
+.qrsh__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.qrsh__state--loading { color: var(--medical-blue); }
+.qrsh__state--error   { color: var(--emergency-red); }
+.qrsh__state--success { color: #2e7d32; }
+
+.qrsh__state h2 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: inherit;
+}
+
+.qrsh__state p {
+  font-size: 0.9rem;
+  color: #546e7a;
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.qrsh__loc-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #e8f5e9;
+  border: 2px solid #a5d6a7;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 4px 0;
+  text-align: left;
+  color: #2e7d32;
+}
+
+.qrsh__loc-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.1;
+}
+
+.qrsh__loc-floor {
+  font-size: 0.8rem;
+  color: #546e7a;
+  margin-top: 3px;
+  text-transform: capitalize;
+}
+
+.qrsh__sub-msg {
+  font-size: 0.88rem;
+  color: #546e7a;
+  line-height: 1.6;
+}
+
+.qrsh__next-hint {
+  background: #e3f2fd;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.88rem;
+  color: var(--navy);
+  line-height: 1.7;
+  text-align: left;
+  border-left: 4px solid var(--medical-blue);
+}
+
+.qrsh__next-hint--ready {
+  background: #e8f5e9;
+  border-left-color: #2e7d32;
+  font-weight: 600;
+  color: #2e7d32;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.qrsh__countdown {
+  font-size: 0.8rem;
+  color: #90a4ae;
+}
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.qrsh__spin { animation: spin 1.2s linear infinite; }
+
+/* Mobile */
+@media (max-width: 480px) {
+  .qrsh__card { padding: 28px 20px 20px; }
+  .qrsh__state h2 { font-size: 1.2rem; }
+  .qrsh__loc-name { font-size: 1rem; }
+}

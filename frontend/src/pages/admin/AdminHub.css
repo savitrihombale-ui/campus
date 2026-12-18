@@ -1,0 +1,374 @@
+/* =============================================
+   ADMIN HUB — PREMIUM HOSPITAL CONTROL CENTRE
+   Unified Navy, Medical Blue, Sky Blue, Cyan & White Theme
+   ============================================= */
+
+.ahub {
+  min-height: calc(100vh - 64px);
+  background: linear-gradient(180deg, #f3f8ff 0%, #e9f2fe 100%);
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.35s ease;
+}
+
+/* ── Top Navy Hero Banner ── */
+.ahub__hero {
+  background: linear-gradient(135deg, #071224 0%, #0d264d 52%, #1565c0 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(66, 165, 245, 0.2);
+}
+
+.ahub__hero-decor {
+  position: absolute;
+  top: -110px;
+  right: -90px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(66, 165, 245, 0.18) 0%, rgba(66, 165, 245, 0) 70%);
+  pointer-events: none;
+}
+
+.ahub__header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 28px 36px 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.ahub__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(66, 165, 245, 0.16);
+  border: 1px solid rgba(100, 181, 246, 0.3);
+  color: #90caf9;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 10px;
+}
+
+.ahub__title {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1.18;
+  margin-bottom: 6px;
+}
+
+.ahub__subtitle {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.ahub__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.ahub__meta-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e3f2fd;
+}
+
+.ahub__refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.ahub__refresh-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.ahub__spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ── Live Telemetry Strip ── */
+.ahub__stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 36px;
+  background: rgba(4, 12, 24, 0.34);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.ahub__stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 90px;
+}
+
+.ahub__stat-val {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #64b5f6;
+  line-height: 1.1;
+}
+
+.ahub__stat-label {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.ahub__stat-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Main Content Area ── */
+.ahub__workspace {
+  padding: 28px 36px 40px;
+  flex: 1;
+}
+
+.ahub__section-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.ahub__section-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--medical-blue);
+  margin-bottom: 4px;
+}
+
+.ahub__section-heading {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.ahub__status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid #bbdefb;
+  color: #1565c0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(21, 101, 192, 0.08);
+}
+
+/* ── 6 Equal-Sized Numbered Cards ── */
+.ahub__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 22px;
+}
+
+.ahub__card {
+  position: relative;
+  border-radius: 20px;
+  padding: 24px 22px 20px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 242px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 30px rgba(10, 22, 40, 0.14);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s ease;
+  color: white;
+}
+
+.ahub__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 46px rgba(13, 71, 161, 0.28);
+  color: white;
+}
+
+/* Cohesive Hospital Theme Subtle Gradient Variations */
+.ahub__card--01 { background: linear-gradient(135deg, #0a1d3b 0%, #1565c0 65%, #1e88e5 100%); }
+.ahub__card--02 { background: linear-gradient(135deg, #0c2b4e 0%, #0277bd 65%, #29b6f6 100%); }
+.ahub__card--03 { background: linear-gradient(135deg, #0d2144 0%, #1a4d8f 65%, #42a5f5 100%); }
+.ahub__card--04 { background: linear-gradient(135deg, #102542 0%, #1e5b94 60%, #00838f 100%); }
+.ahub__card--05 { background: linear-gradient(135deg, #09203f 0%, #006978 65%, #26a69a 100%); }
+.ahub__card--06 { background: linear-gradient(135deg, #0b1c3a 0%, #283593 65%, #42a5f5 100%); }
+
+.ahub__card::before {
+  content: '';
+  position: absolute;
+  top: -45px;
+  right: -45px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.ahub__card-watermark {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  font-family: var(--font-heading);
+  font-size: 3.4rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.14);
+  line-height: 1;
+  letter-spacing: -2px;
+  pointer-events: none;
+}
+
+.ahub__card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.ahub__card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.ahub__card:hover .ahub__card-icon {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.ahub__card-badge {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #e3f2fd;
+  letter-spacing: 0.8px;
+}
+
+.ahub__card-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+  line-height: 1.32;
+  position: relative;
+  z-index: 1;
+}
+
+.ahub__card-desc {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.55;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.ahub__card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  position: relative;
+  z-index: 1;
+}
+
+.ahub__card-metric {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #bbdefb;
+}
+
+.ahub__card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: white;
+  transition: gap 0.2s ease;
+}
+
+.ahub__card:hover .ahub__card-link {
+  gap: 8px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .ahub__cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .ahub__header-top { padding: 22px 20px 18px; }
+  .ahub__stats { padding: 14px 20px; }
+  .ahub__workspace { padding: 20px 20px 32px; }
+  .ahub__title { font-size: 1.5rem; }
+}
+
+@media (max-width: 768px) {
+  .ahub__cards { grid-template-columns: 1fr; }
+  .ahub__card { min-height: 205px; }
+  .ahub__meta { align-items: flex-start; }
+  .ahub__stat-divider { display: none; }
+}
+
+/* QR Management card */
+.ahub__card--07 { background: linear-gradient(135deg, #263238 0%, #37474f 60%, #546e7a 100%); }

@@ -4,7 +4,10 @@ import QRCode from 'qrcode';
 import { QrCode, Camera, Download, ScanLine } from 'lucide-react';
 import { getLocations } from '../api/locations';
 import { scanQR } from '../api/qrcodes';
+import { submitPosition } from '../api/positions';
+import { useAuth } from '../context/AuthContext';
 import { useNavigation } from '../context/NavigationContext';
+import { getVisitorSessionId } from '../utils/helpers';
 import './QRScannerPage.css';
 
 export default function QRScannerPage() {
@@ -16,6 +19,7 @@ export default function QRScannerPage() {
   const [genCode, setGenCode] = useState('');
   const [genQR, setGenQR] = useState('');
   const [cameraError, setCameraError] = useState(false);
+  const { user } = useAuth();
   const { setSelectedFrom, setCurrentFloor } = useNavigation();
 
   useEffect(() => {
@@ -61,6 +65,11 @@ export default function QRScannerPage() {
       setScanResult(res.data.location);
       setSelectedFrom(res.data.location.code);
       setCurrentFloor(res.data.location.floor);
+      submitPosition({
+        visitorId: getVisitorSessionId(user),
+        locationCode: res.data.location.code,
+        method: 'qr',
+      }).catch(() => {});
     } catch {
       setError('QR code not recognized. Make sure it is a Campus Navigator location QR code.');
     }
@@ -72,6 +81,11 @@ export default function QRScannerPage() {
       setScanResult(loc);
       setSelectedFrom(loc.code);
       setCurrentFloor(loc.floor);
+      submitPosition({
+        visitorId: getVisitorSessionId(user),
+        locationCode: loc.code,
+        method: 'qr',
+      }).catch(() => {});
     }
   };
 

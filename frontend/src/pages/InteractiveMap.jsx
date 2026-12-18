@@ -1,14 +1,15 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Navigation2, Accessibility, RotateCcw, Layers } from 'lucide-react';
-import { Html5Qrcode } from 'html5-qrcode';
-import { Camera, QrCode as QrCodeIcon, ScanLine, MapPin as MapPinIcon } from 'lucide-react';
 import HospitalMap from '../components/HospitalMap';
 import RouteDisplay from '../components/RouteDisplay';
 import { getLocations } from '../api/locations';
 import { findAstarPath, saveHistory } from '../api/navigation';
-import { scanQR } from '../api/qrcodes';
 import { getNearestFacility } from '../api/facilities';
+import { submitPosition } from '../api/positions';
+import { startSession } from '../api/sessions';
+import { useAuth } from '../context/AuthContext';
 import { useNavigation } from '../context/NavigationContext';
+import { getVisitorSessionId } from '../utils/helpers';
 import './InteractiveMap.css';
 
 // Static floor pathways map (populated from seed data structure)
@@ -23,15 +24,11 @@ export default function InteractiveMap() {
   const [error, setError] = useState('');
   const [mode, setMode] = useState('from'); // 'from' | 'to'
 
-  const [qrPanelOpen, setQrPanelOpen] = useState(false);
-  const [qrScanning, setQrScanning] = useState(false);
-  const [qrResult, setQrResult] = useState(null);
-  const [qrError, setQrError] = useState('');
-  const qrScannerRef = useRef(null);
   const [nearbyType, setNearbyType] = useState('');
   const [nearbyResults, setNearbyResults] = useState([]);
   const [nearbyLoading, setNearbyLoading] = useState(false);
 
+  const { user } = useAuth();
   const { currentFloor, setCurrentFloor, wheelchair, setWheelchair, selectedFrom, setSelectedFrom, selectedTo, setSelectedTo } = useNavigation();
 
   useEffect(() => {
@@ -99,6 +96,27 @@ export default function InteractiveMap() {
         wheelchair,
         route: res.data.path || [],
       }).catch(() => {});
+      if (res.data.found) {
+        const fromLoc2 = locations.find(l => l.code === selectedFrom);
+        const toLoc2   = locations.find(l => l.code === selectedTo);
+        startSession({
+          fromCode: selectedFrom,
+          fromName: fromLoc2?.name || selectedFrom,
+          toCode: selectedTo,
+          toName: toLoc2?.name || selectedTo,
+          currentFloor: fromLoc2?.floor || 1,
+          wheelchair,
+        }).catch(() => {});
+        submitPosition({
+          visitorId: getVisitorSessionId(user),
+          locationCode: selectedFrom,
+          fromCode: selectedFrom,
+          toCode: selectedTo,
+          wheelchair,
+          progress: 15,
+          method: 'qr',
+        }).catch(() => {});
+      }
     } catch (e) {
       setError('Route calculation failed. Please try again.');
     } finally {
@@ -120,38 +138,6 @@ export default function InteractiveMap() {
     const toLoc = locations.find(l => l.code === pw.to);
     return fromLoc?.floor === currentFloor && toLoc?.floor === currentFloor;
   });
-
-  const startQrScan = async () => {
-    setQrError(''); setQrResult(null);
-    try {
-      const scanner = new Html5Qrcode('imap-qr-reader');
-      qrScannerRef.current = scanner;
-      await scanner.start(
-        { facingMode: 'environment' },
-        { fps: 10, qrbox: { width: 200, height: 200 } },
-        async (decoded) => {
-          await stopQrScan();
-          try {
-            const res = await scanQR(decoded);
-            const loc = res.data.location;
-            setQrResult(loc);
-            setSelectedFrom(loc.code);
-            setCurrentFloor(loc.floor);
-          } catch { setQrError('QR code not recognized.'); }
-        },
-        () => {}
-      );
-      setQrScanning(true);
-    } catch { setQrError('Camera not available. Use the dropdown below.'); }
-  };
-
-  const stopQrScan = async () => {
-    if (qrScannerRef.current) {
-      try { await qrScannerRef.current.stop(); qrScannerRef.current.clear(); } catch {}
-      qrScannerRef.current = null;
-    }
-    setQrScanning(false);
-  };
 
   const NEARBY_TYPES = [
     { type: 'pharmacy', label: 'Pharmacy', icon: '💊' },
@@ -200,35 +186,6 @@ export default function InteractiveMap() {
                     </button>
                   ))}
                 </div>
-              </div>
-
-              {/* QR Scanner Panel */}
-              <div className="imap__section">
-                <button className="imap__qr-toggle" onClick={() => { if (qrPanelOpen) stopQrScan(); setQrPanelOpen(o => !o); setQrResult(null); setQrError(''); }}>
-                  <QrCodeIcon size={16} /> {qrPanelOpen ? 'Hide QR Scanner' : 'Scan QR to Set Start'}
-                </button>
-                {qrPanelOpen && (
-                  <div className="imap__qr-panel">
-                    <div id="imap-qr-reader" className={qrScanning ? 'imap__qr-reader--active' : ''} style={{width: '100%', minHeight: 60}} />
-                    {qrScanning && <div style={{fontSize: '0.8rem', color: '#1565c0', marginTop: 6}}>🔄 Scanning...</div>}
-                    <div style={{display: 'flex', gap: 8, marginTop: 8}}>
-                      {!qrScanning
-                        ? <button className="btn btn-sm btn-primary" onClick={startQrScan}><Camera size={14} /> Start Camera</button>
-                        : <button className="btn btn-sm btn-danger" onClick={stopQrScan}>Stop</button>
-                      }
-                    </div>
-                    {qrError && <div className="alert alert-error" style={{fontSize: '0.78rem', marginTop: 8}}>{qrError}</div>}
-                    {qrResult && <div className="alert alert-success" style={{fontSize: '0.78rem', marginTop: 8}}>✅ {qrResult.name}, Floor {qrResult.floor}</div>}
-                    <div style={{marginTop: 10}}>
-                      <label className="form-label" style={{fontSize: '0.78rem'}}>Or select manually:</label>
-                      <select className="form-select" style={{fontSize: '0.82rem'}} value={selectedFrom || ''}
-                        onChange={e => { setSelectedFrom(e.target.value); const l = locations.find(x => x.code === e.target.value); if (l) setCurrentFloor(l.floor); }}>
-                        <option value="">— Select location —</option>
-                        {locations.map(l => <option key={l.code} value={l.code}>{l.name} (F{l.floor})</option>)}
-                      </select>
-                    </div>
-                  </div>
-                )}
               </div>
 
               {/* From / To selection */}

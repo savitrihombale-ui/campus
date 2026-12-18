@@ -67,3 +67,13 @@ export const validatePassword = (pw) => pw.length >= 8;
 export const validateRequired = (val) => val && val.trim().length > 0;
 
 export const API_BASE = '/api';
+
+export const getVisitorSessionId = (user) => {
+  let tabId = sessionStorage.getItem('hcn_visitor_tab_id');
+  if (!tabId) {
+    tabId = Math.random().toString(36).substring(2, 6).toUpperCase();
+    sessionStorage.setItem('hcn_visitor_tab_id', tabId);
+  }
+  const prefix = user?.name ? user.name.split(' ')[0].replace(/[^a-zA-Z0-9]/g, '') : 'Visitor';
+  return `${prefix}-${tabId}`;
+};

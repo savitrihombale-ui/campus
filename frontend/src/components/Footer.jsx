@@ -25,42 +25,43 @@ export default function Footer() {
               Smart hospital navigation system using the A* shortest-path algorithm.
               Find your way across floors, locate doctors, and navigate emergencies with ease.
             </p>
-            <div className="footer__badge">⚠️ Demonstration System</div>
+            <div className="footer__badge">⚠️ Demonstration System — Academic Project</div>
           </div>
 
-          {/* Quick Links */}
+          {/* Navigation */}
           <div className="footer__col">
-            <h4>Quick Links</h4>
+            <h4>Navigation</h4>
+            <Link to="/dashboard">Dashboard</Link>
             <Link to="/map">Hospital Map</Link>
             <Link to="/doctors">Find a Doctor</Link>
             <Link to="/emergency">Emergency Navigation</Link>
-            <Link to="/qr-scanner">QR Scanner</Link>
+            <Link to="/wheelchair">Wheelchair Routes</Link>
             <Link to="/voice">Voice Assistant</Link>
           </div>
 
           {/* Features */}
           <div className="footer__col">
             <h4>Features</h4>
-            <Link to="/multi-floor">Multi-Floor Navigation</Link>
-            <Link to="/wheelchair">Wheelchair Mode</Link>
-            <Link to="/planner">Multi-Destination Planner</Link>
-            <Link to="/facilities">Nearby Facilities</Link>
-            <Link to="/dashboard">Navigation Dashboard</Link>
+            <Link to="/map">A* Route Finder</Link>
+            <Link to="/emergency">Emergency Routes</Link>
+            <Link to="/wheelchair">Accessible Navigation</Link>
+            <Link to="/doctors">Doctor Appointments</Link>
+            <Link to="/chatbot">Hospital Chatbot</Link>
           </div>
 
-          {/* Contact */}
+          {/* Info */}
           <div className="footer__col">
-            <h4>Contact</h4>
-            <p>📍 123 Medical Campus Road</p>
-            <p>📞 +91 80 1234 5678</p>
-            <p>✉️ info@hospitalnavigator.demo</p>
-            <p>🚨 Emergency: 112</p>
+            <h4>Project Info</h4>
+            <p>🏥 Hospital Campus Navigator</p>
+            <p>🎓 Academic Demonstration Project</p>
+            <p>🧮 A* Shortest-Path Algorithm</p>
+            <p>🚨 Emergency: Call 112</p>
           </div>
         </div>
 
         <div className="footer__bottom">
-          <p>© 2024 Hospital Campus Navigator — Demonstration System for academic purposes only.</p>
-          <p>Not a replacement for hospital emergency procedures.</p>
+          <p>© 2024 Campus Navigator for a Hospital Campus — Demonstration System for academic purposes only.</p>
+          <p>Not a replacement for hospital emergency procedures. All data is sample demonstration data.</p>
         </div>
       </div>
     </footer>

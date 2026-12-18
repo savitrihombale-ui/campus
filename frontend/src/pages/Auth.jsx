@@ -7,7 +7,7 @@ import './Auth.css';
 
 export default function Auth({ mode = 'login' }) {
   const [tab, setTab] = useState(mode); // 'login' | 'register'
-  const [form, setForm] = useState({ name: '', email: '', password: '', phone: '', confirmPassword: '' });
+  const [form, setForm] = useState({ name: '', email: '', password: '', phone: '', confirmPassword: '', role: 'user', staffId: '' });
   const [errors, setErrors] = useState({});
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -22,8 +22,11 @@ export default function Auth({ mode = 'login' }) {
     const e = {};
     if (tab === 'register' && !form.name.trim()) e.name = 'Name is required';
     if (!form.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Valid email required';
-    if (!form.password || form.password.length < 8) e.password = 'Password must be at least 8 characters';
+    if (!form.password) e.password = 'Password is required';
     if (tab === 'register' && form.password !== form.confirmPassword) e.confirmPassword = 'Passwords do not match';
+    if (tab === 'register' && (form.role === 'staff' || form.role === 'security') && !form.staffId.trim()) {
+      e.staffId = 'Staff / Security ID is required';
+    }
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -36,7 +39,14 @@ export default function Auth({ mode = 'login' }) {
     try {
       const res = tab === 'login'
         ? await loginUser({ email: form.email, password: form.password })
-        : await registerUser({ name: form.name, email: form.email, password: form.password, phone: form.phone });
+        : await registerUser({
+            name: form.name,
+            email: form.email,
+            password: form.password,
+            phone: form.phone,
+            role: form.role,
+            staffId: form.role === 'user' ? '' : form.staffId.trim(),
+          });
       login(res.data.token, res.data.user);
       navigate(res.data.user.role === 'admin' ? '/admin' : from, { replace: true });
     } catch (err) {
@@ -122,11 +132,37 @@ export default function Auth({ mode = 'login' }) {
               </div>
             )}
 
+            {tab === 'register' && (
+              <div className="grid-2" style={{ gap: 12 }}>
+                <div className="form-group">
+                  <label className="form-label">Account Type</label>
+                  <select className="form-select" value={form.role} onChange={e => setField('role', e.target.value)}>
+                    <option value="user">Visitor / Patient</option>
+                    <option value="staff">Hospital Staff</option>
+                    <option value="security">Hospital Security</option>
+                  </select>
+                </div>
+                {(form.role === 'staff' || form.role === 'security') && (
+                  <div className="form-group">
+                    <label className="form-label">{form.role === 'security' ? 'Security ID *' : 'Staff ID *'}</label>
+                    <input
+                      className={`form-input${errors.staffId ? ' error' : ''}`}
+                      type="text"
+                      placeholder={form.role === 'security' ? 'e.g. SEC-2002' : 'e.g. STF-1002'}
+                      value={form.staffId}
+                      onChange={e => setField('staffId', e.target.value)}
+                    />
+                    {errors.staffId && <div className="form-error">{errors.staffId}</div>}
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="form-group">
               <label className="form-label">Password</label>
               <div className="auth-input-wrapper">
                 <Lock size={18} className="auth-input-icon" />
-                <input className={`form-input auth-input${errors.password ? ' error' : ''}`} type={showPass ? 'text' : 'password'} placeholder="Min 8 characters" value={form.password} onChange={e => setField('password', e.target.value)} />
+                <input className={`form-input auth-input${errors.password ? ' error' : ''}`} type={showPass ? 'text' : 'password'} placeholder="Enter your password" value={form.password} onChange={e => setField('password', e.target.value)} />
                 <button type="button" className="auth-toggle-pass" onClick={() => setShowPass(!showPass)}>
                   {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -152,8 +188,41 @@ export default function Auth({ mode = 'login' }) {
             {tab === 'login' && (
               <div className="auth-hint">
                 <strong>Demo credentials:</strong><br />
-                Admin: admin@hospital.com / Admin@123<br />
-                User: john@example.com / Patient@123
+                Staff: staff@hospital.com / Staff@123<br />
+                Security: security@hospital.com / Security@123
+              </div>
+            )}
+
+            {tab === 'login' && (
+              <div className="auth-demo-btns-only">
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  style={{ background: '#e65100', color: '#fff', flex: 1, justifyContent: 'center' }}
+                  disabled={loading}
+                  onClick={() => {
+                    setField('email', 'admin@hospital.com');
+                    setField('password', 'Admin@123');
+                    setApiError('');
+                    setErrors({});
+                  }}
+                >
+                  🛡️ Admin Demo
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  style={{ background: '#1565c0', color: '#fff', flex: 1, justifyContent: 'center' }}
+                  disabled={loading}
+                  onClick={() => {
+                    setField('email', 'john@example.com');
+                    setField('password', 'Patient@123');
+                    setApiError('');
+                    setErrors({});
+                  }}
+                >
+                  👤 User Demo
+                </button>
               </div>
             )}
           </form>
