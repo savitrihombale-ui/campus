@@ -15,7 +15,7 @@ import './VoiceAssistantPage.css';
    No Kannada script is ever rendered on screen.
 ───────────────────────────────────────────────────────── */
 const LANGS = [
-  { code: 'en-US', label: 'English',              flag: '🇬🇧' },
+  { code: 'en-IN', label: 'English (India)',      flag: '🇮🇳' },
   { code: 'kn-IN', label: 'Kannada (voice only)', flag: '🇮🇳' },
   { code: 'auto',  label: 'Auto Detect',          flag: '🌐' },
 ];
@@ -41,40 +41,65 @@ const KN_SPEECH = {
 
 /* ── Spoken-Kannada keyword map (used to MATCH spoken input; internal only) ── */
 const KN_LOCATION_MAP = {
+  // Emergency
   'ಎಮರ್ಜೆನ್ಸಿ': 'emergency', 'ತುರ್ತು': 'emergency',
+  'ತುರ್ತು ಚಿಕಿತ್ಸಾ': 'emergency', 'ತುರ್ತು ಚಿಕಿತ್ಸಾ ಕೊಠಡಿ': 'emergency',
+  // Pharmacy
   'ಫಾರ್ಮಸಿ': 'pharmacy', 'ಔಷಧಾಲಯ': 'pharmacy',
-  'ಐಸಿಯು': 'icu',
-  'ರಕ್ತ ಬ್ಯಾಂಕ್': 'bloodbank',
+  // ICU
+  'ಐಸಿಯು': 'icu', 'ತೀವ್ರ ನಿಗಾ': 'icu',
+  // Blood bank — matches problem spec example
+  'ರಕ್ತನಿಧಿ': 'bloodbank', 'ರಕ್ತ ಬ್ಯಾಂಕ್': 'bloodbank', 'ರಕ್ತ': 'bloodbank',
+  // Lab
   'ಲ್ಯಾಬ್': 'laboratory', 'ಪ್ರಯೋಗಾಲಯ': 'laboratory',
+  // Registration/OPD
   'ನೋಂದಣಿ': 'registration', 'ಓಪಿಡಿ': 'registration',
-  'ರಿಸೆಪ್ಷನ್': 'reception',
+  // Reception — matches problem spec example
+  'ರಿಸೆಪ್ಷನ್': 'reception', 'ಸ್ವಾಗತ': 'reception', 'ಸ್ವಾಗತ ಕೌಂಟರ್': 'reception',
+  // Cafeteria
   'ಕೆಫೆಟೇರಿಯಾ': 'cafeteria',
+  // Elevator
   'ಲಿಫ್ಟ್': 'elevator',
+  // Washroom
   'ಶೌಚಾಲಯ': 'washroom',
+  // Radiology
+  'ರೇಡಿಯಾಲಜಿ': 'radiology',
 };
 
-/* ── English phrase map ── */
+/* ── English phrase map — matches problem spec commands ── */
 const EN_LOCATION_MAP = {
   'emergency': 'emergency', 'emergency room': 'emergency', 'emergency dept': 'emergency',
-  'icu': 'icu', 'intensive care': 'icu',
-  'pharmacy': 'pharmacy', 'medicine': 'pharmacy',
+  'emergency department': 'emergency',
+  'icu': 'icu', 'intensive care': 'icu', 'intensive care unit': 'icu',
+  'pharmacy': 'pharmacy', 'medicine': 'pharmacy', 'dispensary': 'pharmacy',
   'blood bank': 'bloodbank', 'blood': 'bloodbank',
-  'laboratory': 'laboratory', 'lab': 'laboratory',
+  'laboratory': 'laboratory', 'lab': 'laboratory', 'diagnostic': 'laboratory',
   'radiology': 'radiology', 'x-ray': 'radiology', 'xray': 'radiology',
   'opd': 'registration', 'registration': 'registration', 'outpatient': 'registration',
-  'reception': 'reception', 'help desk': 'reception',
-  'cafeteria': 'cafeteria', 'canteen': 'cafeteria',
+  'reception': 'reception', 'help desk': 'reception', 'information': 'reception',
+  'cafeteria': 'cafeteria', 'canteen': 'cafeteria', 'food': 'cafeteria',
   'elevator': 'elevator', 'lift': 'elevator',
-  'washroom': 'washroom', 'toilet': 'washroom', 'restroom': 'washroom',
+  'washroom': 'washroom', 'toilet': 'washroom', 'restroom': 'washroom', 'bathroom': 'washroom',
   'first aid': 'first-aid', 'firstaid': 'first-aid',
-  'operation theater': 'operation-theater', 'ot': 'operation-theater',
+  'operation theater': 'operation-theater', 'operation theatre': 'operation-theater', 'ot': 'operation-theater',
+  'waiting': 'waiting', 'waiting area': 'waiting',
+  'atm': 'atm', 'cash': 'atm',
 };
 
 /* ── Match voice text → location (handles Kannada OR English speech) ── */
 function matchLocation(text, locations, isKannada) {
-  const q = text.toLowerCase().trim();
+  // Strip common English command prefixes so "take me to the blood bank" → "blood bank"
+  const stripped = text
+    .replace(/take me to (the )?/i, '')
+    .replace(/navigate to (the )?/i, '')
+    .replace(/go to (the )?/i, '')
+    .replace(/find (the )?/i, '')
+    .replace(/show me (the )?/i, '')
+    .replace(/where is (the )?/i, '')
+    .trim();
+  const q = stripped.toLowerCase();
 
-  // Kannada spoken keywords
+  // 1. Kannada spoken keywords (check original text for Kannada scripts)
   for (const [kn, typeHint] of Object.entries(KN_LOCATION_MAP)) {
     if (text.includes(kn)) {
       const found = locations.find(l =>
@@ -84,18 +109,19 @@ function matchLocation(text, locations, isKannada) {
     }
   }
 
-  // English keywords
+  // 2. English keywords (use stripped version)
   for (const [phrase, typeHint] of Object.entries(EN_LOCATION_MAP)) {
     if (q.includes(phrase)) {
       const found = locations.find(l =>
-        l.type === typeHint || l.type.includes(typeHint) ||
+        l.type === typeHint ||
+        l.type.includes(typeHint) ||
         l.code.toLowerCase().includes(typeHint.replace('-', ''))
       );
       if (found) return found;
     }
   }
 
-  // Direct name match (English names)
+  // 3. Direct name match against stripped query
   const direct = locations.find(l => {
     const name = l.name.toLowerCase();
     const words = name.split(/[\s\-()]+/);
@@ -123,7 +149,7 @@ export default function VoiceAssistantPage() {
   const navigate = useNavigate();
   const { setSelectedFrom, setSelectedTo, setCurrentFloor, setWheelchair } = useNavigation();
 
-  const [lang, setLang]               = useState('en-US');
+  const [lang, setLang]               = useState('en-IN');
   const [listening, setListening]     = useState(false);
   const [heard, setHeard]             = useState('');   // English-safe confirmation only
   const [locations, setLocations]     = useState([]);
@@ -141,9 +167,12 @@ export default function VoiceAssistantPage() {
   const [fromCode, setFromCode]       = useState('F1-ENTRANCE');
 
   const recognitionRef = useRef(null);
+  // Always-current ref to processVoiceCommand — avoids stale closure in startListening
+  const processVoiceCommandRef = useRef(null);
 
   const isKannada  = lang === 'kn-IN';
-  const spokenLang = lang === 'auto' ? 'en-US' : lang; // recognition/TTS language
+  // Use en-IN for Indian English (better recognition on Indian devices), kn-IN for Kannada
+  const spokenLang = lang === 'auto' ? 'en-IN' : lang === 'en-US' ? 'en-IN' : lang;
 
   /* ── Init ── */
   useEffect(() => {
@@ -172,12 +201,15 @@ export default function VoiceAssistantPage() {
     window.speechSynthesis.cancel();
 
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = isKannada ? 'kn-IN' : 'en-US';
+    // Use en-IN for Indian English TTS (sounds more natural on Indian devices)
+    utter.lang = isKannada ? 'kn-IN' : 'en-IN';
     utter.rate = 0.9;
 
     const voices = window.speechSynthesis.getVoices();
+    // Try exact match, then language prefix match, then any English
     const v = voices.find(v => v.lang === utter.lang) ||
-              voices.find(v => v.lang.startsWith(utter.lang.split('-')[0]));
+              voices.find(v => v.lang.startsWith(utter.lang.split('-')[0])) ||
+              voices.find(v => v.lang.startsWith('en'));
     if (v) utter.voice = v;
 
     utter.onstart = () => setSpeaking(true);
@@ -219,7 +251,8 @@ export default function VoiceAssistantPage() {
       // Do NOT display the raw Kannada transcript.
       // Show an English-safe confirmation instead.
       setHeard(isKannada ? 'Kannada voice command received' : `"${text}"`);
-      processVoiceCommand(text);
+      // Call via ref to avoid stale closure — always uses latest locations/state
+      if (processVoiceCommandRef.current) processVoiceCommandRef.current(text);
     };
 
     rec.onend = () => setListening(false);
@@ -255,6 +288,10 @@ export default function VoiceAssistantPage() {
     setStatusMsg(`Finding route to ${matched.name}...`);
     await calcAndShowRoute(fromCode, matched.code, wheelchair, matched.name);
   }, [locations, isKannada, fromCode, wheelchair, speak]);
+
+  // Keep the ref always pointing to the latest processVoiceCommand
+  // so startListening's stale closure always calls the current version
+  processVoiceCommandRef.current = processVoiceCommand;
 
   /* ── Calculate route via existing A* ── */
   const calcAndShowRoute = useCallback(async (from, to, wc, destName) => {

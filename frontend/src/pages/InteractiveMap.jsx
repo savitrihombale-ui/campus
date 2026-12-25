@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Navigation2, Accessibility, RotateCcw, Layers } from 'lucide-react';
+import { Navigation2, Accessibility, RotateCcw, Layers, MapPin as MapPinIcon } from 'lucide-react';
 import HospitalMap from '../components/HospitalMap';
 import RouteDisplay from '../components/RouteDisplay';
 import { getLocations } from '../api/locations';
