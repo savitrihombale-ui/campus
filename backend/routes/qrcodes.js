@@ -10,8 +10,20 @@ const QRCode      = require('qrcode');
 /* Helper: build the scan deep-link URL that is encoded into the QR   */
 /* Use BASE_URL env var for production deployment, fallback localhost  */
 /* ------------------------------------------------------------------ */
-function buildScanUrl(locationCode, role) {
-  const base = (process.env.BASE_URL || 'http://localhost:5173').replace(/\/$/, '');
+function buildScanUrl(locationCode, role, req) {
+  let base = process.env.BASE_URL;
+  if (!base && req) {
+    const host = req.headers['x-forwarded-host'] || req.get('host');
+    const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0].trim();
+    if (host) base = `${proto}://${host}`;
+  }
+  if (!base && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    base = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (!base && process.env.VERCEL_URL) {
+    base = `https://${process.env.VERCEL_URL}`;
+  }
+  base = (base || 'http://localhost:5173').replace(/\/$/, '');
   // role = 'from' | 'to' | 'auto'  (auto = first scan → from, second → to)
   return `${base}/scan?loc=${encodeURIComponent(locationCode)}&role=${role || 'auto'}`;
 }
@@ -61,7 +73,7 @@ router.post('/generate/:locationId', auth, adminOnly, async (req, res) => {
 
     // Build the deep-link URL (phone camera scans this → opens website)
     const role = req.body.role || 'auto'; // 'from' | 'to' | 'auto'
-    const scanUrl = buildScanUrl(loc.code, role);
+    const scanUrl = buildScanUrl(loc.code, role, req);
 
     // Generate QR image from the URL
     const imageUrl = await QRCode.toDataURL(scanUrl, QR_OPTS);
@@ -91,7 +103,7 @@ router.post('/generate-all', auth, adminOnly, async (req, res) => {
     const results = [];
 
     for (const loc of locations) {
-      const scanUrl  = buildScanUrl(loc.code, 'auto');
+      const scanUrl  = buildScanUrl(loc.code, 'auto', req);
       const imageUrl = await QRCode.toDataURL(scanUrl, QR_OPTS);
 
       let qr = await QRCodeModel.findOne({ location: loc._id });

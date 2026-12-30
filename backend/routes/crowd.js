@@ -1,5 +1,6 @@
 const express = require('express');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const multer = require('multer');
 const router = express.Router();
@@ -12,8 +13,14 @@ const { astar, buildGraph } = require('../utils/astar');
 const auth = require('../middleware/auth');
 const adminOnly = require('../middleware/adminOnly');
 
-const UPLOAD_DIR = path.join(__dirname, '..', 'uploads', 'crowd');
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+const UPLOAD_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'uploads', 'crowd')
+  : path.join(__dirname, '..', 'uploads', 'crowd');
+try {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+} catch (err) {
+  console.warn('Upload directory creation deferred:', err.message);
+}
 
 const ALLOWED_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const EXT_MAP = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
@@ -118,7 +125,7 @@ router.get('/my-reports', auth, async (req, res) => {
 router.post('/', auth, handleOptionalPhotoUpload, async (req, res) => {
   const removeUploadedFile = () => {
     if (req.file?.path && fs.existsSync(req.file.path)) {
-      try { fs.unlinkSync(req.file.path); } catch {}
+      try { fs.unlinkSync(req.file.path); } catch { }
     }
   };
 
