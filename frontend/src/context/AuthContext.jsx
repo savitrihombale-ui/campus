@@ -11,8 +11,13 @@ export function AuthProvider({ children }) {
     const storedToken = localStorage.getItem('hcn_token');
     const storedUser = localStorage.getItem('hcn_user');
     if (storedToken && storedUser) {
-      setToken(storedToken);
-      setUser(JSON.parse(storedUser));
+      try {
+        setToken(storedToken);
+        setUser(JSON.parse(storedUser));
+      } catch {
+        localStorage.removeItem('hcn_token');
+        localStorage.removeItem('hcn_user');
+      }
     }
     setLoading(false);
   }, []);

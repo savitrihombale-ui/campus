@@ -12,11 +12,12 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Handle 401 globally
+// Handle 401 globally (preserve localStorage demo sessions when backend auth middleware rejects demo tokens)
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response?.status === 401) {
+    const token = localStorage.getItem('hcn_token');
+    if (err.response?.status === 401 && !(token && token.startsWith('local-demo-'))) {
       localStorage.removeItem('hcn_token');
       localStorage.removeItem('hcn_user');
     }
